@@ -5,7 +5,9 @@ import { Button } from "./ui/button";
 import { useRecoilState } from "recoil";
 import axios from "axios";
 import { popularAcc } from "@/store/atom";
+import Link from "next/link";
 const PopularAcc = () => {
+  let username;
   const [accounts, setaccounts]= useRecoilState(popularAcc)
   useEffect(() => {
       
@@ -21,13 +23,16 @@ console.log(accounts)
       <div className="bg-zinc-800 mr-5 py-5 px-5 rounded-md">
         <div className="font-bold">Popular Narrative</div>
         {accounts.map((c: any,i: any)=>{
+          username=c.user.username;
           return <div><div className="flex mt-3 items-center gap-5">
           <Avatar className="w-14 h-14">
             <AvatarImage src={c.profilePhoto} alt="@shadcn" />
             <AvatarFallback>CN</AvatarFallback>
           </Avatar>
           <div className="text-xs">
-            <div className="text-sm font-semibold">@{c.user.username}</div>
+          <Link  href={{pathname:`/profileSearch`,
+            query:{username}
+          }} className="text-sm font-semibold">@{c.user.username}</Link>
             <div>{c.followers} Followers</div>
           </div>
         </div></div>
